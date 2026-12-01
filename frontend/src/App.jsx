@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from "react";
 import { supabase } from "./supabase.js";
 import { track, suppressPageViewForSession } from "./analytics.js";
 import {
@@ -13,7 +13,15 @@ import {
   analyticsAccountType,
 } from "./smartStart.js";
 import { SmartStartSpotlight } from "./SmartStartSpotlight.jsx";
+// Landing V2: direct path on purpose (importing from "./landing" would pull the whole landing into the main bundle).
+import LandingErrorBoundary from "./landing/LandingErrorBoundary.jsx";
 import './App.css';
+
+// Landing V2 for logged-out visitors — OFF unless VITE_LANDING_V2=1 at build time. The current welcome page stays
+// as the default and as the error-boundary fallback. The chunk is only requested when the flag is on AND the
+// logged-out screen renders; logged-in users never load it.
+const LandingV2 = lazy(() => import("./landing"));
+const USE_LANDING_V2 = import.meta.env.VITE_LANDING_V2 === "1";
 
 // ------------------------------------------------------------------
 // فئات موسّعة (١١ مصروف + ٤ دخل) — حسب ما اتفقنا عليه.
@@ -2917,33 +2925,12 @@ export default function App() {
 
   // الشاشة الترحيبية — بدون أي تغيير على المحتوى الأصلي، فقط إضافة "تواصل معنا"
   if (!isLoggedIn) {
-    return (
-      <div dir="rtl" style={{ minHeight: "100vh", background: "radial-gradient(1000px 600px at 50% -10%, #123230 0%, #081615 55%)", color: "#f2ede2", fontFamily: "'Tajawal', sans-serif", padding: "40px 20px", display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap');
-          * { box-sizing: border-box; }
-        `}</style>
+    // Original wrapper style, unchanged: used by the current welcome page (flag off) and by the Landing V2 error fallback.
+    const legacyWrapperStyle = { minHeight: "100vh", background: "radial-gradient(1000px 600px at 50% -10%, #123230 0%, #081615 55%)", color: "#f2ede2", fontFamily: "'Tajawal', sans-serif", padding: "40px 20px", display: "flex", flexDirection: "column", alignItems: "center" };
 
-        <div style={{ width: "100%", maxWidth: "900px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "40px" }}>
-          <div style={{ background: "linear-gradient(135deg, #0d211f, #081615)", border: "1px solid #16302d", color: "#c9a961", padding: "6px 14px", borderRadius: "20px", fontSize: "12px", fontWeight: 700 }}>
-            ✦ بوابة مالية ذكية
-          </div>
-          <div style={{ display: "flex", gap: "10px" }}>
-            <button
-              onClick={() => openAuthModal("login")}
-              style={{ background: "transparent", border: "1px solid #c9a961", color: "#c9a961", padding: "8px 20px", borderRadius: "10px", fontWeight: 700, cursor: "pointer", fontSize: "13px" }}
-            >
-              تسجيل الدخول
-            </button>
-            <button
-              onClick={() => openAuthModal("signup")}
-              style={{ background: "#c9a961", border: "none", color: "#0e1a1a", padding: "8px 20px", borderRadius: "10px", fontWeight: 700, cursor: "pointer", fontSize: "13px" }}
-            >
-              حساب جديد
-            </button>
-          </div>
-        </div>
-
+    // Offline / install / iOS notices, moved unchanged out of the welcome content so they can be shown with either page.
+    const appNotices = (
+      <>
         {!isOnline && (
           <div style={{ width: "100%", maxWidth: "900px", background: "rgba(201,169,97,0.1)", border: "1px solid rgba(201,169,97,0.35)", borderRadius: "14px", padding: "12px 20px", marginBottom: "20px", textAlign: "center", fontSize: "13px", color: "#f2ede2" }}>
             ⚠️ ما في اتصال بالإنترنت حاليًا — بعض الميزات (تسجيل الدخول، إنشاء حساب) ما رح تشتغل لحد ما يرجع الاتصال.
@@ -2977,6 +2964,34 @@ export default function App() {
             </span>
           </div>
         )}
+      </>
+    );
+
+    // The current welcome content (top bar, cards, footer), moved unchanged. Rendered by the flag-off path and as the
+    // Landing V2 error-boundary fallback.
+    const legacyWelcome = (
+      <>
+        <div style={{ width: "100%", maxWidth: "900px", display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "40px" }}>
+          <div style={{ background: "linear-gradient(135deg, #0d211f, #081615)", border: "1px solid #16302d", color: "#c9a961", padding: "6px 14px", borderRadius: "20px", fontSize: "12px", fontWeight: 700 }}>
+            ✦ بوابة مالية ذكية
+          </div>
+          <div style={{ display: "flex", gap: "10px" }}>
+            <button
+              onClick={() => openAuthModal("login")}
+              style={{ background: "transparent", border: "1px solid #c9a961", color: "#c9a961", padding: "8px 20px", borderRadius: "10px", fontWeight: 700, cursor: "pointer", fontSize: "13px" }}
+            >
+              تسجيل الدخول
+            </button>
+            <button
+              onClick={() => openAuthModal("signup")}
+              style={{ background: "#c9a961", border: "none", color: "#0e1a1a", padding: "8px 20px", borderRadius: "10px", fontWeight: 700, cursor: "pointer", fontSize: "13px" }}
+            >
+              حساب جديد
+            </button>
+          </div>
+        </div>
+
+        {appNotices}
 
         <div style={{ textAlign: "center", maxWidth: "800px", marginBottom: "50px" }}>
           <div style={{ width: "110px", height: "110px", margin: "0 auto 20px", background: "linear-gradient(135deg, #0d211f, #081615)", border: "2px solid #c9a961", borderRadius: "28px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,0.6)", overflow: "hidden" }}>
@@ -3086,6 +3101,32 @@ export default function App() {
           KHZNTI — بوابتك الذكية للتحكم المالي الآمن<br />
           تصميم وتطوير شركة أثر للحلول الرقمية &nbsp;|&nbsp; © 2026 أثر للحلول الرقمية. جميع الحقوق محفوظة.
         </div>
+      </>
+    );
+
+    return (
+      <div dir="rtl" style={USE_LANDING_V2 ? { fontFamily: "'Tajawal', sans-serif" } : legacyWrapperStyle}>
+        <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap');
+          * { box-sizing: border-box; }
+        `}</style>
+
+        {USE_LANDING_V2 ? (
+          <LandingErrorBoundary fallback={<div style={legacyWrapperStyle}>{legacyWelcome}</div>}>
+            <Suspense fallback={<div style={{ minHeight: "100svh", background: "#061412" }} />}>
+              <LandingV2
+                onLogin={() => openAuthModal("login")}
+                onSignup={() => openAuthModal("signup")}
+                onPrivacy={() => setShowPrivacyModal(true)}
+                onContact={() => setShowContactModal(true)}
+              />
+              {/* the same app notices, in a fixed bottom container so the landing's fixed header cannot cover them */}
+              <div style={{ position: "fixed", left: 16, right: 16, bottom: "calc(16px + env(safe-area-inset-bottom))", zIndex: 40, display: "grid", gap: 8, justifyItems: "center" }}>
+                {appNotices}
+              </div>
+            </Suspense>
+          </LandingErrorBoundary>
+        ) : legacyWelcome}
 
         {showLoginModal && (
           <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 }}>

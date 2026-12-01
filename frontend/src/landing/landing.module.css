@@ -1,0 +1,623 @@
+/* KHZNTI Landing V2 — component styles (CSS Module).
+   Isolation: every selector is scoped under the module's .root class (hashed by Vite). No :global, :root, html, body
+   or bare * selectors — enforced by scripts/check-css-isolation.mjs. Ported from previews/landing/{landing,sections}.css
+   (approved design), then refined for the build (see "BUILD REFINEMENTS" at the end). */
+/* KHZNTI Landing V2 — Hero final refinement ("Lit Vault" v3). Editable preview source; not production CSS.
+   Everything is scoped under .root so it can later move into a CSS Module unchanged. */
+
+.root{
+  --em-0:#040D0C; --em-1:#061412; --em-2:#0A1F1C; --em-3:#0C2522; --em-4:#12302D; --em-bd:#1F4540;
+  --gold:#C9A961; --gold-2:#D9BE82; --ivory:#F2EDE2; --text-2:#CFC9BC; --muted:#93A39E;
+  --ease:cubic-bezier(.2,.7,.1,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --font:"KHZ Landing Tajawal",system-ui,sans-serif;
+  --pad:clamp(16px,4vw,64px);
+  box-sizing:border-box; font-family:var(--font); color:var(--ivory); background:var(--em-1);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.root *,.root *::before,.root *::after{box-sizing:inherit}
+.root img{display:block;max-width:100%}
+.root :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+
+/* ───────── header ───────── */
+.root .skip{position:absolute;inset-inline-start:12px;top:-64px;z-index:60;background:var(--gold);color:#0E1A1A;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+.root .skip:focus{top:12px}
+.root .hdr{position:fixed;z-index:30;transition:background-color .25s,box-shadow .25s,padding .25s;inset-block-start:0;inset-inline:0;display:flex;align-items:center;gap:12px;
+          max-width:1440px;margin:0 auto;padding:22px var(--pad)}
+.root .brand{flex:none;line-height:0;border-radius:12px}
+/* Official app icon (logo-app.webp, 337:330), untouched file. APPROVED 2026-12-01: KHZNTI corners are rounded on display —
+   12 % of the shorter side, applied as a display mask only (border-radius); the original file is never modified or re-saved.
+   Below 128 px the app icon is used instead of the full logo (rules v2.1 §4). Outer frame + shadow separate it from the page. */
+.root .brand img{height:44px;width:auto;border-radius:12%;box-shadow:0 0 0 1px #ffffff26,0 6px 16px -6px #000000cc}
+.root .hdr nav{display:flex;gap:30px;margin-inline-start:44px;font-size:15px;font-weight:500}
+.root .hdr nav a{color:var(--muted);text-decoration:none;padding:12px 0}
+.root .hdr nav a:hover{color:var(--ivory)}
+.root .acts{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.root .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;border:0;
+          font:700 15px/1 var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .18s,box-shadow .18s,transform .18s var(--ease)}
+.root .btn:active{transform:translateY(1px)}
+.root .btn-primary{background:var(--gold);color:#0E1A1A;box-shadow:inset 0 1px 0 #ffffff47,0 8px 20px -12px #000}
+.root .btn-primary:hover{background:var(--gold-2)}
+.root .btn-ghost{background:#0a1f1c80;color:var(--ivory);box-shadow:inset 0 0 0 1px #3A5B55}
+.root .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.root .lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:12px;cursor:pointer;
+           background:transparent;color:var(--ivory);border:1px solid #3A5B55;font:700 14px/1 var(--font)}
+.root .lang:hover{border-color:var(--gold)}
+.root .lang svg{width:16px;height:16px;opacity:.85}
+.root .login-short{display:none}
+
+/* ───────── hero stage ───────── */
+.root .hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(760px,100svh);max-height:1040px;
+           background:linear-gradient(180deg,#071816 0%,#061412 55%,#040e0d 100%)}
+/* lighting rig — one warm key light from the top start-side corner, a cool emerald fill opposite,
+   a contact pool under the device, and a vignette. Desaturated on purpose: light, not glow. */
+.root .key{position:absolute;z-index:-1;inset:0;pointer-events:none;
+          background:
+            linear-gradient(var(--key-angle),#e9d3a00f 0%,#e9d3a00a 22%,transparent 46%),
+            radial-gradient(62% 70% at var(--key-x) -8%,#cdb27a1c 0%,#cdb27a0a 38%,transparent 70%)}
+.root .fill{position:absolute;z-index:-1;inset:0;pointer-events:none;
+           background:radial-gradient(50% 60% at var(--fill-x) 75%,#12302d99 0%,transparent 70%)}
+.root .vignette{position:absolute;z-index:-1;inset:0;pointer-events:none;
+               background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#02080799 100%)}
+.root .grain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.root[dir=rtl]{--key-x:12%;--fill-x:8%;--key-angle:200deg}
+.root[dir=ltr]{--key-x:88%;--fill-x:92%;--key-angle:160deg}
+/* the key light falls on the copy side and rakes across the device; the device side sits in the fill */
+.root[dir=rtl] .key{--key-x:22%} .root[dir=ltr] .key{--key-x:78%}
+
+.root .grid{position:relative;max-width:1440px;margin:0 auto;padding:clamp(124px,15vh,150px) var(--pad) 0;
+           display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.root .copy{grid-column:1 / span 5;padding-top:clamp(56px,13vh,132px);max-width:560px}
+.root .visual{grid-column:6 / span 7;position:relative;min-height:calc(max(760px,100svh) - 150px)}
+
+/* ───────── type ───────── */
+.root .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:15px;font-weight:500;color:var(--gold)}
+.root .eyebrow::before{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.root h1{margin:0;font-weight:800;color:var(--ivory)}
+@media (min-width:768px){.root h1 .soft{white-space:nowrap}}
+.root[lang=ar] h1{font-size:clamp(60px,7.4vw,116px);line-height:1.12;letter-spacing:0}
+.root[lang=en] h1{font-size:clamp(56px,6.6vw,104px);line-height:1;letter-spacing:-.03em}
+.root h1 .soft{color:var(--gold);font-size:.84em}  /* approved: gold line slightly smaller to balance the product */
+.root .lead{margin:28px 0 0;max-width:27em;font-size:clamp(17px,1.3vw,20px);color:var(--text-2);text-wrap:pretty}
+.root[lang=ar] .lead{line-height:1.85} .root[lang=en] .lead{line-height:1.6}
+.root .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:36px}
+.root .ctas .btn-primary{min-height:58px;padding:0 34px;font-size:17px;border-radius:14px}
+.root .textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--ivory);font-weight:700;font-size:16px;
+               text-decoration:underline;text-decoration-color:#c9a96180;text-underline-offset:7px}
+.root .textlink:hover{text-decoration-color:var(--gold)}
+.root .app-note{margin:30px 0 0;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.root .app-note img{width:auto;height:22px;border-radius:12%;box-shadow:0 0 0 1px #ffffff26}
+
+/* ───────── device + plate ───────── */
+.root .phone{position:absolute;top:8px;inset-inline-start:0;width:414px;padding:12px;border-radius:62px;
+            background:linear-gradient(var(--rim),#4a4d4a 0%,#1a1d1c 18%,#0b0d0c 50%,#141716 80%,#2e322f 100%);
+            box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffffff1f,0 70px 120px -40px #000,0 30px 50px -30px #000}
+.root[dir=rtl] .phone{--rim:250deg} .root[dir=ltr] .phone{--rim:110deg}
+.root .phone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+                   box-shadow:inset 0 0 0 1px #ffffff0d}
+.root .scr{position:relative;border-radius:50px;overflow:hidden;padding-top:54px;background:#0c2422}
+.root .scr img{width:390px;height:auto}
+.root .scr::after{content:"";position:absolute;inset:0;pointer-events:none;
+                 background:linear-gradient(var(--glare),#ffffff0a 0%,transparent 28%)}
+.root[dir=rtl] .scr{--glare:215deg} .root[dir=ltr] .scr{--glare:145deg}
+.root .island{position:absolute;z-index:3;top:24px;left:50%;translate:-50% 0;width:120px;height:35px;border-radius:20px;background:#000}
+.root .sb{position:absolute;z-index:3;top:20px;inset-inline:36px;display:flex;justify-content:space-between;direction:ltr;
+         font:600 15px/1 -apple-system,system-ui,sans-serif;color:var(--ivory)}
+
+.root .plate{position:absolute;z-index:4;margin:0;width:363px;inset-inline-end:0;top:clamp(300px,44vh,420px);
+            border-radius:24px;overflow:hidden;background:var(--em-2);
+            box-shadow:0 0 0 1px #2a4f48,0 50px 90px -30px #000,0 20px 30px -20px #000}
+.root .plate img{width:100%}
+.root .mode-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;
+                color:var(--ivory);background:#0a1f1ccc;box-shadow:inset 0 0 0 1px #2a4f48;backdrop-filter:blur(8px)}
+.root .mode-chip i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.root .toprow{position:absolute;z-index:4;top:-40px;inset-inline-start:28px;inset-inline-end:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.root .plate{overflow:visible}
+.root .plate img{border-radius:24px}
+.root .plate .mode-chip{position:absolute;top:-40px;inset-inline-end:4px}
+.root .real{margin:0;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.root .real::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#37B888}
+
+/* ───────── motion (enhancement only). Headline + CTAs + header never animate: fully visible on load. ───────── */
+@media (prefers-reduced-motion:no-preference){
+  .root .in{animation:khz-in .7s var(--ease) both}
+  .root .in.d1{animation-delay:.06s}.root .in.d2{animation-delay:.12s}.root .in.d3{animation-delay:.18s}.root .in.d4{animation-delay:.24s}
+  @keyframes khz-in{from{opacity:.25;translate:0 12px}to{opacity:1;translate:0 0}}   /* readable from the first frame */
+  .root .key{animation:khz-light 1.6s var(--ease-io) both}
+  @keyframes khz-light{from{opacity:0}to{opacity:1}}
+  .root .phone{animation:khz-rise 1s var(--ease) .1s both}
+  .root .plate{animation:khz-rise 1s var(--ease) .28s both}
+  @keyframes khz-rise{from{opacity:.5;translate:0 24px}to{opacity:1;translate:0 0}}  /* product visible from the first frame */
+  /* desktop scroll depth: plate drifts slower than the phone (≤ 32px). Progressive enhancement. */
+  @supports (animation-timeline: scroll()){
+    @media (min-width:1100px){
+      .root .visual{animation:khz-depth linear both;animation-timeline:scroll(root);animation-range:0 600px}
+      @keyframes khz-depth{to{translate:0 -32px}}
+    }
+  }
+}
+
+/* ───────── tablet ───────── */
+@media (max-width:1099px){
+  .root .grid{display:block}
+  .root .copy{max-width:680px}
+  .root .visual{min-height:820px;margin-top:56px;max-width:720px;margin-inline:auto}
+  .root .hdr nav{display:none}
+  .root .hero{max-height:none}
+}
+/* ───────── mobile ───────── */
+@media (max-width:767px){
+  .root .hdr{padding:14px 16px;gap:8px}
+  .root .brand img{height:40px;border-radius:12%}
+  .root .acts{gap:8px}
+  .root .hdr .btn{padding:0 13px;font-size:14px}
+  .root .lang{padding:0 10px}
+  .root .login-long{display:none}.root .login-short{display:inline}
+  .root .grid{padding:92px 16px 0}
+  .root .copy{padding-top:6px;max-width:none}
+  .root .eyebrow{font-size:13.5px;margin-bottom:16px}
+  .root[lang=ar] h1{font-size:54px;line-height:1.14}
+  .root[lang=en] h1{font-size:50px;line-height:1.02}
+  .root .lead{margin-top:16px;font-size:16.5px}
+  .root .ctas{flex-direction:column;align-items:stretch;gap:6px;margin-top:24px}
+  .root .ctas .btn-primary{width:100%;min-height:56px}
+  .root .textlink{justify-content:center}
+  .root .visual{min-height:0;margin-top:30px;padding-bottom:28px}
+  .root .phone{position:relative;inset:auto;width:auto;margin:0 -16px;padding:7px 7px 0;border-radius:44px 44px 0 0;animation:none}
+  .root .scr{border-radius:37px 37px 0 0;padding-top:0;max-height:440px}
+  .root .scr img{width:100%}
+  .root .island,.root .sb{display:none}
+  .root .toprow{position:static;margin:0 0 12px}
+  .root .plate{position:relative;inset:auto;width:auto;margin-block-start:22px;margin-inline:0 -16px;background:transparent;box-shadow:none}
+  .root .plate img{box-shadow:0 0 0 1px #2a4f48,0 30px 60px -30px #000}
+  .root .plate .mode-chip{position:static;margin:0 0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .root *,.root *::before,.root *::after{animation:none!important;transition:none!important}
+}
+
+
+/* ═════════════ KHZNTI Landing V2 — SECTIONS (design preview v2) ═════════════
+   Scoped under .root; loaded after landing.css (hero). Editable source, not production CSS.
+   Each section has its own composition: device stage · pinned scrollytelling · timeline · bento · ivory sheet · list · finale. */
+
+/* header turns solid after the hero; full-bleed background without widening the 1440 container */
+.root .hdr.solid{padding-block:12px;background:#061412e6;backdrop-filter:blur(14px);
+  box-shadow:0 0 0 100vmax #061412e6,0 1px 0 100vmax #ffffff0f;clip-path:inset(0 -100vmax -1px)}
+
+.root .sec{position:relative;max-width:1440px;margin:0 auto;padding:clamp(96px,min(11vw,18vh),168px) var(--pad)}  /* QA: also capped by height so short laptops get no 300px+ empty bands */
+.root .sec-head{max-width:780px}
+.root .sec-head.center{margin-inline:auto;text-align:center}
+.root .sec-head.center .eyebrow{justify-content:center}
+.root .sec-head.center .eyebrow::after{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.root .sec-head.center .lead{margin-inline:auto}
+.root h2{margin:0;font-weight:800;color:var(--ivory);text-wrap:balance}
+.root[lang=ar] h2{font-size:clamp(38px,4.4vw,66px);line-height:1.2}
+.root[lang=en] h2{font-size:clamp(36px,4vw,60px);line-height:1.06;letter-spacing:-.024em}
+.root .lead.small{font-size:17px}
+.root .k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold);unicode-bidi:isolate;margin-bottom:10px}
+
+/* real-screen plate — always at the app's own size (363 px = 1090 px capture ÷ 3) */
+.root .shot{margin:0;width:363px;max-width:100%}
+.root .shot img{width:100%;height:auto;border-radius:22px;background:var(--em-2);
+  box-shadow:0 0 0 1px #2a4f48,0 40px 80px -40px #000,0 18px 30px -22px #000}
+.root .shot figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.root .shot figcaption::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.85}
+
+/* device (sections) — full app screen at 1:1 */
+.root .dev{position:relative;width:414px;flex:none;padding:12px;border-radius:62px;
+  background:linear-gradient(200deg,#4a4d4a 0%,#1a1d1c 18%,#0b0d0c 50%,#141716 80%,#2e322f 100%);
+  box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffffff1f,0 70px 120px -40px #000,0 30px 50px -30px #000}
+.root .dev-scr{position:relative;border-radius:50px;overflow:hidden;padding-top:46px;background:linear-gradient(90deg,#0b201e,#0c2322 50%,#0b201e)}
+.root .dev-scr img{display:block;width:390px;height:auto}
+.root .dev-island{position:absolute;z-index:3;top:24px;left:50%;translate:-50% 0;width:120px;height:35px;border-radius:20px;background:#000}
+
+/* ── 02 · modes: device stage with annotations ── */
+.root .sec-modes{max-width:none;background:radial-gradient(60% 45% at 50% 62%,#12302d80,transparent 70%)}
+.root .sec-modes > *{max-width:1312px;margin-inline:auto}
+.root .mode-tabs{display:flex;justify-content:center;gap:6px;width:max-content;margin:40px auto 64px;padding:6px;border-radius:18px;
+  background:#0a1f1c;box-shadow:inset 0 0 0 1px var(--em-bd)}
+.root .mode-tabs button{min-height:48px;min-width:150px;padding:0 26px;border:0;border-radius:13px;background:transparent;color:var(--muted);
+  font:700 17px/1 var(--font);cursor:pointer;transition:background-color .2s,color .2s}
+.root .mode-tabs button:hover{color:var(--ivory)}
+.root .mode-tabs button[aria-selected=true]{background:var(--em-4);color:var(--ivory);box-shadow:inset 0 0 0 1px var(--gold)}
+.root .mode-panel{display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:center}
+.root .mode-panel[hidden]{display:none}
+/* modes: no device here (the hero owns the device). A frameless screen sheet floats over an oversized outlined word */
+.root .stagebox{position:relative;display:grid;justify-items:center;isolation:isolate;padding-top:calc(var(--mw) * var(--mv,.5))}
+.root[lang=ar] .stagebox{--mv:.92} .root[lang=en] .stagebox{--mv:.82}
+.root[lang=ar] .stagebox{--mw:clamp(190px,20vw,300px)}
+.root[lang=en] .stagebox{--mw:clamp(110px,10.5vw,160px)}
+/* engraved word: top half visible above the sheet, lower half tucked behind it */
+.root .mode-word{position:absolute;z-index:-1;top:0;left:50%;translate:-50% 0;white-space:nowrap;pointer-events:none;
+  font-size:var(--mw);font-weight:800;line-height:1;letter-spacing:0;
+  color:#c9a96112;-webkit-text-stroke:1.2px #c9a96166}
+.root[lang=en] .mode-word{letter-spacing:-.035em}
+.root .sheet{width:390px;border-radius:30px;overflow:hidden;background:#0b201e;
+  box-shadow:0 0 0 1px #2a4f48,0 -1px 0 #c9a96155,0 90px 120px -50px #000,0 40px 60px -40px #000;
+  max-height:700px;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.root .sheet-scr img{display:block;width:390px;height:auto}
+.root .callouts{list-style:none;margin:0;padding:0;display:grid;gap:44px}
+.root .callouts li{position:relative;display:grid;gap:6px;max-width:300px}
+.root .callouts.start{justify-items:end;text-align:end}
+.root .callouts.start li{justify-self:end}
+.root .callouts b{font-size:20px;color:var(--ivory)}
+.root .callouts span{font-size:15.5px;line-height:1.75;color:var(--text-2)}
+/* gold hairline leading from each annotation toward the device */
+.root .callouts li:not(.cap)::after{content:"";position:absolute;top:14px;width:40px;height:1px;background:#c9a96199}
+.root .callouts.start li:not(.cap)::after{inset-inline-end:-56px}
+.root .callouts.end li:not(.cap)::after{inset-inline-start:-56px}
+.root .callouts .cap{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.root .callouts .cap::before{content:"";width:6px;height:6px;border-radius:50%;background:#37B888}
+@media (prefers-reduced-motion:no-preference){ .root .mode-panel:not([hidden]){animation:khz-fade .45s var(--ease) both} }
+@keyframes khz-fade{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+/* ── 03 · liquidity: pinned device, scrollytelling ── */
+.root .scrolly{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.root .scrolly-text{grid-column:1 / span 5}
+.root .scrolly-stage{grid-column:7 / span 6}
+.root .stage-inner{position:sticky;top:96px;display:grid;justify-items:center;gap:16px}
+.root .scrolly-stage .dev{max-height:calc(100vh - 150px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+/* step 3 = the same app screen scrolled further, so the transfer card is in view */
+.root .dev-scr.stack img[data-shot="3"]{transform:translateY(-200px)}
+.root .scrolly-steps{list-style:none;margin:48px 0 0;padding:0}
+.root .scrolly-steps li{min-height:54vh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;
+  border-inline-start:2px solid #1f4540;padding-inline-start:28px;transition:border-color .3s,opacity .3s}
+.root .scrolly-steps li:not(.active) > :not(.k){opacity:.68}
+.root .scrolly-steps li.active{border-color:var(--gold)}
+.root .scrolly-steps b{font-size:26px;color:var(--ivory);margin-bottom:8px}
+.root .scrolly-steps li > span:not(.k){font-size:17px;line-height:1.8;color:var(--text-2);max-width:30em}
+.root .m-shot{display:none}
+.root .dev-scr.stack{display:grid}
+.root .dev-scr.stack img{grid-area:1 / 1;opacity:0;transition:opacity .5s var(--ease-io)}
+.root .dev-scr.stack img.on{opacity:1}
+.root .stage-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+.root .dots{display:inline-flex;gap:6px}
+.root .dots i{width:22px;height:3px;border-radius:2px;background:#1f4540;transition:background-color .3s}
+.root .dots i.on{background:var(--gold)}
+
+/* ── 04 · debts: timeline drawn by scrolling ── */
+.root .timeline{position:relative;list-style:none;margin:80px auto 0;padding:0;max-width:1100px}
+.root .timeline::before,.root .timeline::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;translate:-50% 0}
+.root .timeline::before{background:#1a3b36}
+.root .timeline::after{background:linear-gradient(var(--gold),var(--gold-2));transform-origin:top;transform:scaleY(1)}
+.root .tl{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin-block:-16px}
+.root .tl:first-child{margin-top:0}
+.root .tl-text{grid-column:1;justify-self:end;max-width:400px;text-align:end;display:grid;gap:6px}
+.root .tl-dot{grid-column:2;justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--em-1);box-shadow:0 0 0 2px var(--gold),0 0 0 8px var(--em-1)}
+.root .tl .shot{grid-column:3;justify-self:start}
+.root .tl:nth-child(even) .tl-text{grid-column:3;grid-row:1;justify-self:start;text-align:start}
+.root .tl:nth-child(even) .shot{grid-column:1;grid-row:1;justify-self:end}
+.root .tl b{font-size:22px;color:var(--ivory)}
+.root .tl-text > span:not(.k){font-size:16px;line-height:1.8;color:var(--text-2)}
+.root .tl .k{margin-bottom:2px}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .root:not(.static) .timeline::after{animation:khz-draw linear both;animation-timeline:view();animation-range:entry 20% cover 70%}
+    @keyframes khz-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  }
+}
+
+/* ── 05 · business: bento ── */
+.root .bento-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.root .bento-head .eyebrow,.root .bento-head h2{grid-column:1 / span 7}
+.root .bento-head .lead{grid-column:8 / span 5;margin:0;align-self:end}
+.root .bento{margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(0,auto);gap:20px}
+.root .cell{position:relative;overflow:hidden;border-radius:28px;padding:32px;display:flex;gap:28px;
+  background:linear-gradient(160deg,#0f2926,#0a1f1c 60%,#081a18);box-shadow:inset 0 0 0 1px #1a3b36}
+.root .cell-text{display:grid;gap:8px;align-content:start}
+.root .cell b{font-size:21px;color:var(--ivory)}
+.root .cell-text span{font-size:15.5px;line-height:1.75;color:var(--text-2)}
+.root .cell .shot img{box-shadow:0 0 0 1px #2a4f48,0 30px 60px -30px #000}
+.root .cell-inv{grid-column:1 / span 5;grid-row:span 2;flex-direction:column}
+.root .inv-stack{display:grid;justify-items:center;gap:18px;margin-top:auto;margin-bottom:-60px}
+.root .inv-stack .shot:first-child{justify-self:end;margin-inline-end:-24px}
+.root .cell-pnl{grid-column:6 / span 7;align-items:center}
+.root .cell-pnl .cell-text{flex:1}
+.root .cell-be{grid-column:6 / span 4;flex-direction:column}
+.root .cell-exp{grid-column:10 / span 3;flex-direction:column;justify-content:space-between}
+.root .fmt{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.root .fmt li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;border-radius:14px;background:#061412;
+  box-shadow:inset 0 0 0 1px #1f4540;font:700 22px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;color:var(--gold);direction:ltr}
+.root .fmt small{font:500 13px/1.2 var(--font);color:var(--muted)}
+
+/* ── 06 · how it works: ivory sheet that slides up over the dark page ── */
+.root .sec-how{position:relative;background:var(--ivory);color:#0C2522;border-radius:44px 44px 0 0;margin-top:24px}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference) and (min-width:768px){
+    .root:not(.static) .sec-how{animation:khz-sheet linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes khz-sheet{from{transform:translateY(72px) scale(.965);border-radius:72px 72px 0 0}to{transform:none;border-radius:44px 44px 0 0}}
+  }
+}
+.root .how-inner{max-width:1440px;margin:0 auto;padding:clamp(96px,10vw,148px) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.root .how-text{grid-column:1 / span 6}
+.root .sec-how .eyebrow{color:var(--bronze)}
+.root .sec-how h2{color:#0A1F1C}
+.root .how-steps{list-style:none;margin:40px 0;padding:0}
+.root .how-steps li{display:grid;grid-template-columns:72px 1fr;align-items:baseline;padding:22px 0;border-top:1px solid #0c252224}
+.root .how-steps li:last-child{border-bottom:1px solid #0c252224}
+.root .how-steps .n{font-size:40px;font-weight:300;color:var(--bronze);unicode-bidi:isolate;line-height:1;justify-self:start}
+.root .how-steps b{display:block;font-size:20px;color:#0A1F1C;margin-bottom:4px}
+.root .how-steps span{font-size:16px;line-height:1.75;color:#33463F}
+.root .btn-dark{min-height:56px;padding:0 30px;font-size:17px;border-radius:14px;background:#0C2522;color:var(--ivory);box-shadow:0 12px 26px -14px #0c2522}
+.root .btn-dark:hover{background:#12302D}
+.root .sec-how :focus-visible{outline-color:#0C2522}
+.root .how-window{grid-column:7 / span 6;justify-self:center;padding:56px;border-radius:36px;
+  background:linear-gradient(160deg,#16332e,#0a1f1c 55%,#071a18);box-shadow:0 50px 90px -50px #0c2522}
+.root .how-window .shot figcaption{color:#9fb1ac}
+
+/* ── 07 · faq ── */
+.root .sec-faq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.root .faq-head{grid-column:1 / span 4;position:sticky;top:120px}
+.root .faq-head .textlink{margin-top:18px}
+.root .faq-list{grid-column:6 / span 7}
+.root details{border-bottom:1px solid #ffffff14}
+.root details:first-child{border-top:1px solid #ffffff14}
+.root summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;
+  font-size:18.5px;font-weight:700;color:var(--ivory);min-height:44px}
+.root summary::-webkit-details-marker{display:none}
+.root summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--ease)}
+.root details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+.root details p{margin:0 0 24px;max-width:46em;font-size:16.5px;line-height:1.85;color:var(--text-2)}
+.root[lang=en] details p{line-height:1.65}
+
+/* ── 08 · final CTA ── */
+.root .sec-final{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(120px,13vw,190px) var(--pad);
+  background:linear-gradient(180deg,#061412,#071816 50%,#040e0d)}
+.root .final-light{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#cdb27a12,transparent 55%)}
+/* full logo, 469:459 → shorter side = height. 12 % display radius (approved), file untouched */
+.root .final-logo{display:block;width:148px;height:auto;margin:0 auto 48px;border-radius:12%;box-shadow:0 0 0 1px #ffffff26,0 30px 60px -24px #000}
+.root .sec-final h2{max-width:14em;margin-inline:auto}
+.root .sec-final .lead{margin-inline:auto;max-width:36em}
+.root .ctas.center{justify-content:center}
+
+/* footer */
+.root .ftr{background:#040e0d;border-top:1px solid #ffffff0f}
+.root .ftr-inner{max-width:1440px;margin:0 auto;padding:40px var(--pad) 48px;display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center}
+.root .ftr-brand{display:flex;align-items:center;gap:14px}
+.root .ftr-brand img{border-radius:12%;box-shadow:0 0 0 1px #ffffff26}
+.root .ftr-brand p{margin:0;font-size:14px;color:var(--muted);max-width:36em}
+.root .ftr-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.root .ftr-links a{color:var(--text-2);font-size:14.5px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.root .ftr-links a:hover{color:var(--gold)}
+.root .lang-ft{min-height:40px}
+.root .ftr-credit{grid-column:1 / -1;margin:0;font-size:13px;color:#7d8f8a}
+
+/* ── reveal on scroll (scroll-driven; progressive enhancement, never hides content without support) ── */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .root:not(.static) .reveal{animation:khz-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes khz-reveal{from{opacity:.25;translate:0 28px}to{opacity:1;translate:0 0}}
+  }
+}
+
+/* ── tablet ── */
+@media (max-width:1099px){
+  .root .mode-panel{grid-template-columns:1fr;justify-items:center;gap:32px}
+  .root .callouts,.root .callouts.start{justify-items:start;text-align:start;grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
+  .root .callouts li::after{display:none}
+  .root .mode-panel .callouts.start{order:2}.root .mode-panel .stagebox{order:1}.root .mode-panel .callouts.end{order:3}
+  .root .scrolly{display:block}
+  .root .scrolly-stage{display:none}
+  .root .scrolly-steps li{min-height:0;opacity:1!important;border-color:#1f4540!important}
+  .root .scrolly-steps li:not(.active) > :not(.k){opacity:1}  /* no pinned device below 1100px: every step stays fully visible */
+  .root .m-shot{display:block;margin:20px 0 0;width:363px;max-width:100%}
+  .root .m-shot img{width:100%;border-radius:22px;box-shadow:0 0 0 1px #2a4f48,0 30px 60px -30px #000}
+  .root .timeline::before,.root .timeline::after{left:auto;inset-inline-start:7px;translate:none}
+  .root .tl,.root .tl:nth-child(even){grid-template-columns:16px 1fr;column-gap:24px;row-gap:20px;margin-block:0 56px}
+  .root .tl-dot{grid-column:1;grid-row:1;align-self:start;margin-top:6px}
+  .root .tl .tl-text,.root .tl:nth-child(even) .tl-text{grid-column:2;grid-row:1;justify-self:start;text-align:start;max-width:none}
+  .root .tl .shot,.root .tl:nth-child(even) .shot{grid-column:2;grid-row:2;justify-self:start}
+  .root .bento-head{display:block}.root .bento-head .lead{margin-top:20px}
+  .root .cell-inv,.root .cell-pnl,.root .cell-be,.root .cell-exp{grid-column:1 / -1;grid-row:auto}
+  .root .inv-stack{margin-bottom:-40px}
+  .root .how-inner{display:block}
+  .root .how-window{margin-top:48px;max-width:max-content}
+  .root .sec-faq{display:block}.root .faq-head{position:static;max-width:680px}.root .faq-list{margin-top:40px}
+}
+/* ── mobile ── */
+@media (max-width:767px){
+  .root .hdr.solid{padding-block:10px}
+  .root .sec{padding:84px 16px}
+  .root[lang=ar] h2{font-size:34px} .root[lang=en] h2{font-size:32px}
+  .root .sec-head.center{text-align:start}
+  .root .sec-head.center .eyebrow{justify-content:flex-start}
+  .root .sec-head.center .eyebrow::after{display:none}
+  .root .mode-tabs{width:100%;margin:28px 0 32px}
+  .root .mode-tabs button{flex:1;min-width:0}
+  .root .callouts,.root .callouts.start{grid-template-columns:1fr;gap:22px;max-width:none}
+  .root .dev{width:auto;margin-inline:-16px;padding:7px 7px 0;border-radius:44px 44px 0 0}
+  .root .dev-scr{border-radius:37px 37px 0 0;padding-top:0}
+  .root .dev-scr img{width:100%}
+  .root .dev-island{display:none}
+  .root .stagebox{margin-inline:-16px}
+  .root .sheet{width:100%;border-radius:0;max-height:560px;box-shadow:0 -1px 0 #c9a96155,0 40px 60px -40px #000}
+  .root .sheet-scr img{width:100%}
+  .root[lang=ar] .stagebox{--mw:120px} .root[lang=en] .stagebox{--mw:68px}
+  /* mobile: the word stands fully above the screen with a gap — no overlap with the product UI */
+  .root .stagebox{padding-top:0}
+  .root .mode-word{position:relative;top:auto;left:auto;translate:none;display:block;text-align:center;margin-bottom:10px;-webkit-text-stroke-width:1px}
+  .root .m-shot{width:auto;margin-inline:-6px}
+  .root .scrolly-steps b{font-size:22px}
+  .root .scrolly-steps li{padding-inline-start:20px}
+  .root .timeline{margin-top:48px}
+  .root .tl,.root .tl:nth-child(even){column-gap:16px}
+  .root .tl .shot{width:auto;max-width:none;margin-inline-end:-6px}
+  .root .cell{padding:22px;border-radius:24px}
+  .root .cell-pnl{flex-direction:column;align-items:stretch}
+  .root .cell .shot{width:auto;max-width:none;margin-inline:-22px}  /* bleed to the card edge → screens stay ≈1:1 */
+  .root .inv-stack{justify-items:stretch}.root .inv-stack .shot:first-child{justify-self:stretch}
+  .root .inv-stack{margin-bottom:-28px}.root .inv-stack .shot:first-child{margin-inline-end:0}
+  .root .sec-how{border-radius:32px 32px 0 0}
+  .root .how-inner{padding:80px 16px}
+  .root .how-steps li{grid-template-columns:56px 1fr}
+  .root .how-steps .n{font-size:32px}
+  .root .how-window{padding:20px 14px;border-radius:28px;margin-inline:-6px;max-width:none}
+  .root .how-window .shot{width:auto}
+  .root .how-text .btn-dark{width:100%}
+  .root summary{font-size:17px;padding:20px 0}
+  .root .sec-final{padding:100px 16px 108px}
+  .root .final-logo{width:132px;border-radius:12%}
+  .root .sec-final .ctas{flex-direction:column;align-items:stretch}
+  .root .ftr-inner{grid-template-columns:1fr;padding:32px 16px 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .root *,.root *::before,.root *::after{animation:none!important;transition:none!important}
+}
+
+/* ═════════════════════════ BUILD REFINEMENTS (React build, 2026-12-01) ═════════════════════════ */
+
+/* CTAs are real <button>s now (no navigation): reset UA styles, keep the approved look */
+.root button.btn{font-family:var(--font)}
+.root button.textlink,.root .ftr-links button:not(.lang){background:none;border:0;padding:0;cursor:pointer;font-family:var(--font)}
+.root .ftr-links button:not(.lang){color:var(--text-2);font-size:14.5px;min-height:44px}
+.root .ftr-links button:not(.lang):hover{color:var(--gold)}
+.root .brand img,.root .app-note img,.root .ftr-brand img,.root .final-logo{border-radius:12%}   /* Logo Rules v2.2: 12 % of displayed width, display mask only */
+
+/* rhythm: shorter liquidity steps (less empty dark) */
+.root .scrolly-steps li{min-height:44vh}
+
+/* 04 debts: 3 rows, screens at 1.1× (sources are 3× captures) */
+.root .timeline{max-width:1180px}
+.root .tl{margin-block:-8px}
+.root .tl .shot{width:400px}
+.root .tl-sub{margin-top:18px}
+.root .tl-stack{grid-column:3;justify-self:start;display:grid;gap:22px}
+.root .tl-pair:nth-child(odd) .tl-stack{grid-column:3}
+.root .tl-stack .shot{width:400px}
+.root .tl .tl-stack .shot{grid-row:auto;grid-column:auto}
+
+/* 05 business: report wall */
+.root .sec-wall{position:relative;isolation:isolate}
+.root .sec-wall::after{content:"";position:absolute;inset:clamp(440px,36vw,520px) var(--pad) 60px;z-index:-1;pointer-events:none;border-radius:32px;
+  background:repeating-linear-gradient(180deg,transparent 0 47px,#ffffff08 47px 48px)}
+.root .wall-head{max-width:760px;margin-inline:auto;text-align:center}
+.root .wall-head .eyebrow{justify-content:center}
+.root .wall-head .lead{margin-inline:auto}
+.root .wall{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,2.6vw,40px);align-items:start}
+.root .wall-col{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;justify-items:center;min-width:0}
+.root .wall-main{padding-top:24px}
+.root .wall-side:first-child{padding-top:96px}
+.root .wall-side:last-child{padding-top:150px}
+.root .wall-label{position:relative;max-width:363px;width:100%;display:grid;gap:4px;padding-top:14px;border-top:1px solid #c9a96166;background:var(--em-1);padding-bottom:6px}
+.root .wall-label.center{text-align:center;border-top:0;padding-top:0}
+.root .wall-label b{font-size:19px;color:var(--ivory)}
+.root .wall-label span{font-size:15px;line-height:1.7;color:var(--text-2)}
+.root .shot-xl{width:472px;max-width:100%}
+.root .shot-xl img{box-shadow:0 0 0 1px #3a5f57,0 80px 120px -50px #000,0 30px 50px -30px #000}
+.root .wall .fmt{width:100%;max-width:363px}
+
+/* ── signature transition: modes → product. The modes stage recedes; a gold horizon draws; the device rises
+      from it with perspective, then pins. Scroll-driven where supported; IntersectionObserver fallback elsewhere. ── */
+.root .sec-scrolly{position:relative}
+.root .horizon-line{position:absolute;inset-inline:var(--pad);top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#c9a96199 20%,var(--gold-2) 50%,#c9a96199 80%,transparent);transform-origin:center}
+@media (prefers-reduced-motion:no-preference) and (min-width:1100px){
+  @supports (animation-timeline: view()){
+    .root .sec-scrolly{view-timeline-name:--khz-liq}
+    .root .horizon-line{animation:khz-horizon linear both;animation-timeline:--khz-liq;animation-range:entry 0% entry 55%}
+    .root .scrolly-stage .dev{animation:khz-rise3d linear both;animation-timeline:--khz-liq;animation-range:entry 5% entry 85%}
+    .root .sec-modes .stagebox{animation:khz-recede linear both;animation-timeline:view();animation-range:exit 10% exit 90%}
+  }
+  @supports not (animation-timeline: view()){
+    .root .horizon-line{transform:scaleX(0);transition:transform 1.1s var(--ease)}
+    .root .sec-scrolly[data-inview] .horizon-line{transform:none}
+    .root .scrolly-stage .dev{opacity:.25;transform:perspective(1400px) rotateX(16deg) translateY(120px) scale(.92);
+      transition:transform 1.2s var(--ease) .15s,opacity 1s var(--ease) .15s}
+    .root .sec-scrolly[data-inview] .scrolly-stage .dev{opacity:1;transform:none}
+  }
+}
+@keyframes khz-horizon{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes khz-rise3d{from{opacity:.2;transform:perspective(1400px) rotateX(18deg) translateY(140px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes khz-recede{from{transform:none;opacity:1}to{transform:scale(.94) translateY(-20px);opacity:.55}}
+
+/* tablet / mobile for the refinements */
+@media (max-width:1099px){
+  .root .tl .shot,.root .tl-stack .shot{width:363px}
+  .root .tl-stack,.root .tl-pair:nth-child(odd) .tl-stack{grid-column:2;grid-row:2}
+  .root .wall{grid-template-columns:1fr;gap:48px}
+  .root .wall-side:first-child,.root .wall-side:last-child,.root .wall-main{padding-top:0}
+  .root .wall-main{order:-1}
+  .root .sec-wall::after{display:none}
+}
+@media (max-width:767px){
+  .root .sec{padding:72px 16px}
+  .root .scrolly-steps li{min-height:0;padding-block:18px}
+  .root .tl .shot,.root .tl-stack .shot{width:auto;max-width:none;margin-inline-end:-6px}
+  .root .tl-stack{justify-self:stretch;margin-inline-end:-6px}
+  .root .tl .tl-stack .shot{grid-row:auto;grid-column:auto;margin-inline:0;width:100%}
+  .root .tl-stack .shot img{width:100%}
+  .root .shot-xl,.root .wall .shot{width:auto;max-width:none;margin-inline:-6px;justify-self:stretch}
+  .root .wall-col{justify-items:stretch}
+  .root .wall-label,.root .wall .fmt{max-width:none}
+  .root .wall-head{text-align:start}.root .wall-head .eyebrow{justify-content:flex-start}
+}
+
+/* ── Business-mode story (modes section): every feature beside the real screen that shows it ── */
+.root .mode-panel.story{grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,4vw,56px);align-items:start;max-width:980px;margin-inline:auto}
+.root .mode-panel.story[hidden]{display:none}
+.root .story-col{padding-block:14vh 18vh}  /* the stage is already pinned when feature 01 reaches the centre */
+.root .story-steps{list-style:none;margin:0;padding:0}
+.root .story-steps li{min-height:56vh;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  padding-inline-start:28px;border-inline-start:1px solid var(--em-bd);transition:border-color .4s var(--ease)}
+.root .story-steps li:first-child{min-height:48vh}
+.root .story-steps li > :not(.k):not(figure){transition:opacity .4s var(--ease)}
+.root .story-steps li:not(.on) > :not(.k):not(figure){opacity:.7}
+.root .story-steps li.on{border-color:var(--gold)}
+.root .story-steps b{font-size:28px;line-height:1.35;color:var(--ivory)}
+.root .story-steps li > span:not(.k){font-size:17px;line-height:1.8;color:var(--text-2);max-width:28em}
+.root .story-steps .k{margin-bottom:2px}
+.root .story-m{display:none}
+.root .story-cap{margin:28px 0 0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.root .story-cap::before{content:"";width:6px;height:6px;border-radius:50%;background:#37B888}
+.root[lang] .story-stage{--st:max(84px,calc(50vh - 370px));position:sticky;top:var(--st);--mv:.3}
+/* short laptops (e.g. 1366×768): the engraved word tucks further behind the screen so the screen keeps its size */
+@media (min-width:1100px) and (max-height:820px){ .root[lang] .story-stage{--mv:.14} }
+@media (min-width:1100px){ .root[lang=ar] .story-stage{--mw:clamp(150px,13vw,210px)} .root[lang=en] .story-stage{--mw:clamp(96px,8vw,130px)} }
+.root .sec-modes{overflow-x:clip}
+/* Static fallback for browsers without overflow:clip (Safari < 16): the engraved word is the only element that relies on
+   clipping (Arabic «مشروع» at 120px ≈ 397px on phones). There, cap its size so it fits the width instead. Modern browsers
+   are unaffected. Verified by simulation (no horizontal scroll at 320–1920, AR/EN, both tabs). */
+@supports not (overflow-x:clip){
+  @media (max-width:767px){
+    .root .sec-modes .mode-word{font-size:min(var(--mw),26vw)}
+  }
+}
+/* the whole screen always fits the room under the header: width follows the available height (tallest screen 547:390),
+   capped at 1.1× of the app's real size; no clipping, no fade */
+.root .story-sheet{--room:calc(100vh - var(--st) - var(--mw) * var(--mv) - 20px);  /* height left under the fixed header */
+  display:grid;width:clamp(330px,calc(var(--room) / 1.41),430px);max-height:none;-webkit-mask-image:none;mask-image:none;background:#081615;overflow:hidden}
+.root .story-scr{grid-area:1 / 1;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.root .story-scr.on{opacity:1;transform:none}
+.root .story-scr img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){ .root .story-scr,.root .story-steps li,.root .story-steps li > *{transition:none} .root .story-scr{transform:none} }
+@media (max-width:1099px){
+  .root .mode-panel.story{display:flex;flex-direction:column;align-items:stretch;max-width:680px;gap:0}
+  .root .mode-panel.story[hidden]{display:none}
+  .root[lang] .story-stage{order:-1;position:static;padding-top:0;margin-bottom:8px}
+  .root .story-stage .mode-word{position:relative;top:auto;left:auto;translate:none;display:block;text-align:center}
+  .root .story-sheet{display:none}
+  .root .story-col{padding-block:0}
+  .root .story-steps li,.root .story-steps li:first-child{min-height:0;padding:22px 0;border-inline-start:0}
+  .root .story-steps li:not(.on) > :not(.k):not(figure){opacity:1}
+  .root .story-m{display:block;margin:18px 0 0;width:390px;max-width:100%}
+  .root .story-m img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px #2a4f48,0 30px 60px -30px #000}
+}
+@media (max-width:767px){
+  /* tighter rhythm: feature → its screen → next feature, without long empty bands */
+  .root[lang] .story-stage{margin-bottom:0}
+  .root .story-stage .mode-word{margin-bottom:0}
+  .root .story-steps li,.root .story-steps li:first-child{padding:12px 0}
+  .root .story-steps li:first-child{padding-top:14px}
+  .root .story-steps li > b{margin-top:-2px}
+  .root .story-m{margin-top:12px}
+  .root .story-cap{margin-top:16px}
+  .root .story-m{width:auto;max-width:none;margin-inline:-6px}
+  .root .story-steps b{font-size:22px}
+  .root .story-steps li > span:not(.k){font-size:16px}
+}
+
+/* motion="off" (still captures / tests): everything rendered in its final state */
+.root[data-motion="off"] *,.root[data-motion="off"] *::before,.root[data-motion="off"] *::after{animation:none!important;transition:none!important}
+.root section[tabindex="-1"]:focus{outline:none}
