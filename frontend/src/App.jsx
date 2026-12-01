@@ -15,13 +15,16 @@ import {
 import { SmartStartSpotlight } from "./SmartStartSpotlight.jsx";
 // Landing V2: direct path on purpose (importing from "./landing" would pull the whole landing into the main bundle).
 import LandingErrorBoundary from "./landing/LandingErrorBoundary.jsx";
+import { loadLanding, startLandingEarly } from "./landingEarlyStart.js";
 import './App.css';
 
 // Landing V2 for logged-out visitors — OFF unless VITE_LANDING_V2=1 at build time. The current welcome page stays
 // as the default and as the error-boundary fallback. The chunk is only requested when the flag is on AND the
 // logged-out screen renders; logged-in users never load it.
-const LandingV2 = lazy(() => import("./landing"));
+const LandingV2 = lazy(loadLanding);
 const USE_LANDING_V2 = import.meta.env.VITE_LANDING_V2 === "1";
+// Hint only (confidently logged-out visitors): fetch the landing chunk + hero image before the first render.
+if (USE_LANDING_V2) startLandingEarly();
 
 // ------------------------------------------------------------------
 // فئات موسّعة (١١ مصروف + ٤ دخل) — حسب ما اتفقنا عليه.

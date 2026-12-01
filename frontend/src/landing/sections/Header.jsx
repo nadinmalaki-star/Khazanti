@@ -4,7 +4,7 @@ import { BrandMark, Cta, Globe } from "../components/common.jsx";
 import { useLanding } from "../context.js";
 
 export default function Header() {
-  const { t, toggleLang } = useLanding();
+  const { t, toggleLang, ensureFull } = useLanding();
   const solid = useScrolledPast(40);
   const actsRef = useRef(null);
   const reduced = useReducedMotion();
@@ -14,9 +14,19 @@ export default function Header() {
   // missing target fall back to the native anchor.
   const goTo = (id) => (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const target = e.currentTarget.closest("[data-khz-landing]")?.querySelector(`#${id}`);
-    if (!target) return;
+    const root = e.currentTarget.closest("[data-khz-landing]");
+    const target = root?.querySelector(`#${id}`);
+    if (!target) {
+      // Hero-first: the section is not mounted yet. Mount the rest, then scroll (no #hash is ever added).
+      if (!ensureFull) return;
+      e.preventDefault();
+      ensureFull().then(() => { const late = root.querySelector(`#${id}`); if (late) scrollToSection(late); });
+      return;
+    }
     e.preventDefault();
+    scrollToSection(target);
+  };
+  const scrollToSection = (target) => {
     // Scroll to the section's LAYOUT position (offsetTop chain ignores CSS transforms). scrollIntoView used the painted
     // box, and the ivory «كيف تعمل» section is still mid slide-in (translated ~72px) when the click happens, so it
     // over-shot by ~88px and hid its «طريقة الاستخدام» label under the fixed header. Untransformed sections land as before.
