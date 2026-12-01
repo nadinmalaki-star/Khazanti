@@ -17,7 +17,12 @@ export default function Header() {
     const target = e.currentTarget.closest("[data-khz-landing]")?.querySelector(`#${id}`);
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    // Scroll to the section's LAYOUT position (offsetTop chain ignores CSS transforms). scrollIntoView used the painted
+    // box, and the ivory «كيف تعمل» section is still mid slide-in (translated ~72px) when the click happens, so it
+    // over-shot by ~88px and hid its «طريقة الاستخدام» label under the fixed header. Untransformed sections land as before.
+    let top = 0;
+    for (let n = target; n; n = n.offsetParent) top += n.offsetTop;
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
   };
