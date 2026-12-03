@@ -545,6 +545,10 @@
   .root .sec{padding:72px 16px}
   .root .scrolly-steps li{min-height:0;padding-block:18px}
   .root .tl .shot,.root .tl-stack .shot{width:auto;max-width:none;margin-inline-end:-6px}
+  /* CLS fix: a lazy screen must reserve its height before it loads. Shrink-to-fit (justify-self:start + width:auto) collapsed
+     the single debts screens to 0 px until the image arrived (shift up to 0.85 on slow networks); stretch gives the box a
+     definite width so the width/height attributes reserve the height. Loaded size is unchanged (the image already filled the column). */
+  .root .tl .shot,.root .tl:nth-child(even) .shot{justify-self:stretch}
   .root .tl-stack{justify-self:stretch;margin-inline-end:-6px}
   .root .tl .tl-stack .shot{grid-row:auto;grid-column:auto;margin-inline:0;width:100%}
   .root .tl-stack .shot img{width:100%}
