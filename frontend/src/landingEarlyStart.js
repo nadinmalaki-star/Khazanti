@@ -5,6 +5,15 @@
 // bundle is still being evaluated, instead of after the first render. It is only a hint: App.jsx still decides what
 // to render (isLoggedIn / password recovery), nothing here changes behaviour, and a logged-in user is never shown the
 // landing. When the state is uncertain in ANY way we do nothing (the safe default = today's behaviour).
+//
+// INVARIANT (do not break): nothing here may touch the DOM, and loadLanding() may not be called, until the whole module
+// graph has finished evaluating. main.jsx snapshots the page's /assets/ files (script[src], link[href]) while it
+// evaluates, and the service worker compares that snapshot with the assets declared in the cached index.html to decide
+// "is there a new version?". Our preload <link>s, and the modulepreload/stylesheet <link>s Vite adds when the landing
+// chunk is imported, would make the two lists differ on EVERY visit and show a false «نسخة جديدة من خزنتي جاهزة» banner.
+// That is why the work is deferred to a microtask: it still runs before the first render and before the next network
+// task, so the early start keeps its timing, but main.jsx has already taken its snapshot.
+// Guarded by frontend/tests/landingEarlyStart.test.mjs (unit) and frontend/tests/update-banner.e2e.mjs (real service worker).
 
 // Same files the hero <picture> uses (Hero.jsx): mobile <=767px -> crop-business-top, otherwise screen-business-home.
 const HERO_MOBILE = new URL("./landing/assets/crop-business-top.webp", import.meta.url).href;
@@ -51,6 +60,10 @@ let started = false;
 export function startLandingEarly() {
   if (started || typeof window === "undefined" || !isConfidentlyLoggedOut()) return;
   started = true;
+  queueMicrotask(run); // NOT synchronously: see the INVARIANT above
+}
+
+function run() {
   try {
     loadLanding().catch(() => {}); // the failure is handled where it is awaited (React.lazy -> LandingErrorBoundary)
     [[HERO_MOBILE, MOBILE_MQ], [HERO_DESKTOP, DESKTOP_MQ]].forEach(([href, media]) => {
