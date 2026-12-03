@@ -120,7 +120,7 @@ export default {
   "q6": "Which currencies are supported?",
   "a6": "Shekel as the main currency, with separate dollar and dinar balances. Exchange rates shown are indicative and refreshed daily.",
   "q7": "Can I export or delete my data?",
-  "a7": "Yes. Export reports to Excel, and your ledger and inventory list as CSV files. From account settings you can delete your entries, debts and notification subscriptions.",
+  "a7": "Yes. Export reports to Excel, and your ledger and inventory list as CSV files. From the account menu you can permanently delete your entries, debts and notification subscriptions; you are then signed out automatically. This option does not remove your inventory or your login account itself.",
   "q9": "How do I turn on debt reminders on iPhone?",
   "a9": "On iPhone, add KHZNTI to your Home Screen, open it from its icon, and allow notifications. Reminders arrive depending on your device and browser support and settings.",
   "q8": "Is the app available in English?",
