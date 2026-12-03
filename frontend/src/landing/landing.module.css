@@ -622,6 +622,30 @@
   .root .story-steps li > span:not(.k){font-size:16px}
 }
 
+/* ── Desktop balance, modes section (≥1100px only; tablet/mobile rules above are untouched) ──
+   Cause: the engraved word was sized 20vw (up to 300px) and tucked behind the screen, so it took ~275px of height and its
+   tail ran under the app UI, while the 700px screen made the panel ~975px tall with the annotations centred on that whole
+   height. Business: the word (≈590px wide) was wider than the 430px screen it hid behind, so only fragments peeked out.
+   Now the word is smaller and sits fully ABOVE the screen, the screen is capped to the viewport height, and the
+   annotations centre on the screen itself. App screenshots are not touched. */
+@media (min-width:1100px){
+  .root[lang=ar] .mode-panel:not(.story){--mwp:clamp(140px,11vw,200px);--mvp:1.04}
+  .root[lang=en] .mode-panel:not(.story){--mwp:clamp(84px,6.6vw,116px);--mvp:1.06}
+  .root .mode-panel:not(.story) .stagebox{--mw:var(--mwp);--mv:var(--mvp)}
+  .root .mode-panel:not(.story) .sheet{max-height:clamp(460px,64vh,620px)}
+  .root .mode-panel:not(.story) .callouts{align-self:stretch;align-content:center;padding-top:calc(var(--mwp) * var(--mvp))}
+  .root[lang=ar] .story-stage{--mw:clamp(110px,9vw,150px);--mv:1.12}
+  .root[lang=en] .story-stage{--mw:clamp(70px,5.8vw,96px);--mv:1.12}
+  .root .mode-panel.story{gap:clamp(32px,3vw,44px)}
+}
+/* ── Mobile rhythm, debts timeline (≤767px) ──
+   Cause: odd steps had margin-block:-8px and even steps margin-bottom:56px, while the text→screen row gap was 20px, so a step's
+   heading sat ~0px under the PREVIOUS screen but ~20px above its OWN one (reads as attached to the wrong screen). Now every
+   step gets the same bottom spacing and a tighter text→screen gap. Layout, sizes and the CLS fix are unchanged. */
+@media (max-width:767px){
+  .root .tl,.root .tl:nth-child(even){margin-block:0 44px;row-gap:12px}
+  .root .tl:last-child{margin-bottom:0}
+}
 /* motion="off" (still captures / tests): everything rendered in its final state */
 .root[data-motion="off"] *,.root[data-motion="off"] *::before,.root[data-motion="off"] *::after{animation:none!important;transition:none!important}
 .root section[tabindex="-1"]:focus{outline:none}
